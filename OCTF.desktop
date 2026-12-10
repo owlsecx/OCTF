@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OCTF
+GenericName=CTF Swiss Knife
+Comment=CTF toolkit — encodings, JWT, ROT/XOR brute, Morse, Vigenère
+Exec=x-terminal-emulator -e bash -c "/usr/bin/OCTF; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OCore;
+Keywords=OCTF;owlsec;security;ctf;
+StartupNotify=true
