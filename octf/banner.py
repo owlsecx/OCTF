@@ -11,7 +11,7 @@ def banner():
   ╚██████╔╝╚██████╗   ██║   ██║
    ╚═════╝  ╚═════╝   ╚═╝   ╚═╝
 """, C.CYAN))
-    print(color("              CTF Swiss Knife  v2.0", C.MAGENTA))
+    print(color("              CTF Swiss Knife  v1.0", C.MAGENTA))
     print(color("  Base|Freq|MagicBytes|JWT|URL|Hex|ROT|Hash|XOR", C.WHITE))
     print()
     print(color("  Author  : ", C.DIM + C.WHITE) + color("khaled.s.haddad", C.CYAN) +

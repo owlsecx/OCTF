@@ -11,9 +11,9 @@ from .main_menu import main_menu
 def build_parser():
     p = argparse.ArgumentParser(
         prog="OCTF",
-        description="OCTF v2.0 — CTF Swiss Knife (encode/decode/analysis/brute-force)",
+        description="OCTF v1.0 — CTF Swiss Knife (encode/decode/analysis/brute-force)",
     )
-    p.add_argument("--version", action="version", version="OCTF 2.0")
+    p.add_argument("--version", action="version", version="OCTF 1.0")
     p.add_argument("--demo", action="store_true",
                    help="Run a safe offline demo (ROT13 + hash ID + Morse)")
     p.add_argument("--rot", metavar="TEXT", help="Show all ROT rotations for TEXT and exit")
