@@ -8,7 +8,7 @@ version = "1.0"
 description = "CTF Swiss Knife — encodings, frequency analysis, magic bytes, JWT, ROT/XOR brute force, hash ID, Morse, Vigenere"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["ctf", "encoding", "jwt", "xor", "rot", "hash", "morse", "cryptanalysis", "owlsec"]
 classifiers = [
