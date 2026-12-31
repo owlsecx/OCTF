@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "octf"
-version = "1.0"
+version = "2.0.0"
 description = "CTF Swiss Knife — encodings, frequency analysis, magic bytes, JWT, ROT/XOR brute force, hash ID, Morse, Vigenere"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -25,7 +25,7 @@ dependencies = []
 Homepage = "https://owlsec.org"
 
 [project.scripts]
-octf = "octf.__main__:main"
+OCTF = "octf.__main__:main"
 
 [tool.setuptools]
 packages = ["octf"]

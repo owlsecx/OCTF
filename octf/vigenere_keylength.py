@@ -9,7 +9,7 @@ def module_vigenere_kl():
     print_header("Vigenère Key-Length Estimator (IC + Kasiski)")
     text = get_text()
     if not text: return
-    letters = [c.upper() for c in text if c.isalpha()]
+    letters = [c.upper() for c in text if c.isascii() and c.isalpha()]
     if len(letters) < 20:
         print(color("[✘] Need at least 20 alphabetic characters.", C.RED)); return
     print()

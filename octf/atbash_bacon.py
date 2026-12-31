@@ -20,8 +20,8 @@ def module_atbash_bacon():
     try:
         if choice == "1":
             def atbash(ch):
-                if ch.isupper(): return chr(ord('Z') - (ord(ch) - ord('A')))
-                if ch.islower(): return chr(ord('z') - (ord(ch) - ord('a')))
+                if "A" <= ch <= "Z": return chr(ord('Z') - (ord(ch) - ord('A')))
+                if "a" <= ch <= "z": return chr(ord('z') - (ord(ch) - ord('a')))
                 return ch
             result = "".join(atbash(c) for c in text)
             print_result("Atbash", "Encode/Decode", text, result)
@@ -29,7 +29,7 @@ def module_atbash_bacon():
         elif choice == "2":
             bacon = {chr(ord('A')+i): format(i, '05b').replace('0','a').replace('1','b')
                      for i in range(26)}
-            result = " ".join(bacon.get(c.upper(), "?") for c in text if c.isalpha())
+            result = " ".join(bacon.get(c.upper(), "?") for c in text if c.isascii() and c.isalpha())
             print_result("Bacon", "Encode", text, result)
             export_result({"module": "Bacon-Encode", "input": text, "output": result}, "octf_bacon")
         elif choice == "3":

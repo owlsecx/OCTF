@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .interrupt import single_interrupt
 import argparse
 import hashlib
 
@@ -11,9 +12,9 @@ from .main_menu import main_menu
 def build_parser():
     p = argparse.ArgumentParser(
         prog="OCTF",
-        description="OCTF v1.0 — CTF Swiss Knife (encode/decode/analysis/brute-force)",
+        description="OCTF v2.0.0 — CTF Swiss Knife (encode/decode/analysis/brute-force)",
     )
-    p.add_argument("--version", action="version", version="OCTF 1.0")
+    p.add_argument("--version", action="version", version="OCTF 2.0.0")
     p.add_argument("--demo", action="store_true",
                    help="Run a safe offline demo (ROT13 + hash ID + Morse)")
     p.add_argument("--rot", metavar="TEXT", help="Show all ROT rotations for TEXT and exit")
@@ -28,7 +29,7 @@ def run_demo():
     print(color("  ROT13 decode of 'Uryyb Jbeyq':", C.DIM))
     res = []
     for ch in sample:
-        if ch.isalpha():
+        if ch.isascii() and ch.isalpha():
             base = ord('A') if ch.isupper() else ord('a')
             res.append(chr((ord(ch) - base + 13) % 26 + base))
         else:
@@ -42,6 +43,7 @@ def run_demo():
 
 
 def main():
+    single_interrupt()
     args = build_parser().parse_args()
     if args.demo:
         run_demo(); return
@@ -50,7 +52,7 @@ def main():
         for shift in range(1, 26):
             res = []
             for ch in text:
-                if ch.isalpha():
+                if ch.isascii() and ch.isalpha():
                     base = ord('A') if ch.isupper() else ord('a')
                     res.append(chr((ord(ch) - base + shift) % 26 + base))
                 else:
@@ -73,4 +75,7 @@ def main():
     if args.morse is not None:
         print(" ".join(MORSE.get(c.upper(), "?") for c in args.morse))
         return
-    main_menu()
+    try:
+        main_menu()
+    except (KeyboardInterrupt, EOFError):
+        print()

@@ -16,7 +16,7 @@ def module_frequency():
     print(color("  [*] Letter frequency + Index of Coincidence (IC)\n", C.DIM))
     text = get_text()
     if not text: return
-    letters = [c.upper() for c in text if c.isalpha()]
+    letters = [c.upper() for c in text if c.isascii() and c.isalpha()]
     if not letters:
         print(color("[✘] No alphabetic characters found.", C.RED)); return
     total = len(letters)

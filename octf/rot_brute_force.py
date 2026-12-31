@@ -15,7 +15,7 @@ def module_rot_brute():
     for shift in range(1, 26):
         res = []
         for ch in text:
-            if ch.isalpha():
+            if ch.isascii() and ch.isalpha():
                 base = ord('A') if ch.isupper() else ord('a')
                 res.append(chr((ord(ch) - base + shift) % 26 + base))
             else:

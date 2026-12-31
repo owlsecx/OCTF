@@ -29,14 +29,14 @@ def module_converter():
             print_result("Hex→String", "Convert", text, result)
             export_result({"module": "Hex→String", "input": text, "output": result}, "octf_conv")
         elif choice == "3":
-            result = " ".join(format(ord(c), '08b') for c in text)
+            result = " ".join(format(b, '08b') for b in text.encode())
             print_result("String→Binary", "Convert", text, result)
             export_result({"module": "String→Binary", "input": text, "output": result}, "octf_conv")
         elif choice == "4":
             tokens = text.split()
             if not all(len(t) == 8 and all(c in '01' for c in t) for t in tokens):
                 print(color("[✘] Input must be space-separated 8-bit binary values.", C.RED)); return
-            result = "".join(chr(int(b, 2)) for b in tokens)
+            result = bytes(int(b, 2) for b in tokens).decode("utf-8", errors="replace")
             print_result("Binary→String", "Convert", text, result)
             export_result({"module": "Binary→String", "input": text, "output": result}, "octf_conv")
         elif choice == "5":
